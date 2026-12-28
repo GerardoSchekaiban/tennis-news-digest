@@ -5,7 +5,7 @@ Each step is added in its milestone. Uncomment as you go.
 
 from pathlib import Path
 
-import yaml, anthropic
+import yaml, anthropic, pydantic
 from digest import db, summarize
 
 from digest.sources import youtube, rss
@@ -28,9 +28,18 @@ def run():
     # 3. summarize   (milestones 3-4)
         client = anthropic.Anthropic()  
         for article_id, title, content_md in db.unsummarized(conn):
-            summary = summarize.summarize_article(client, title, content_md)
-            db.save_summary(conn, article_id, summary.model_dump())
-            print(f"summarized {summary.headline} , {summary.importance}")
+
+            try:
+                summary = summarize.summarize_article(client, title, content_md)
+                
+            except (anthropic.APIError, pydantic.ValidationError, ValueError) as e:
+                print(f"Error summarizing article {article_id}: {type(e).__name__}")
+
+            else:
+                '''Runs only if the try succeded.'''
+                db.save_summary(conn, article_id, summary.model_dump())
+                print(f"summarized {summary.headline} , {summary.importance}")
+
 
 
     # 4. dedup       (milestone 6)
