@@ -5,10 +5,11 @@ Each step is added in its milestone. Uncomment as you go.
 
 from pathlib import Path
 
-import yaml
-from digest import db
+import yaml, anthropic
+from digest import db, summarize
 
 from digest.sources import youtube, rss
+
 
 
 def run():
@@ -25,6 +26,13 @@ def run():
         print(f"stored {stored} new articles")
 
     # 3. summarize   (milestones 3-4)
+        client = anthropic.Anthropic()  
+        for article_id, title, content_md in db.unsummarized(conn):
+            summary = summarize.summarize_article(client, title, content_md)
+            db.save_summary(conn, article_id, summary.model_dump())
+            print(f"summarized {summary.headline} , {summary.importance}")
+
+
     # 4. dedup       (milestone 6)
     # 5. rank        (milestone 7)
     # 6. compose + email (milestone 8)

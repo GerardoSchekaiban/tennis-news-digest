@@ -4,6 +4,8 @@ rss:
   # RSS feeds for tennis news
   - name: BBC Sport Tennis
     url: https://feeds.bbci.co.uk/sport/tennis/rss.xml
+  - name: Tennis Now
+    url: https://www.tennisnow.com/feed/
   - name: ESPN Tennis
     url: https://www.espn.com/espn/rss/tennis/news
 
