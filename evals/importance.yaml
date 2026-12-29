@@ -1,0 +1,34 @@
+# Answer key for the importance rubric.
+# Scores decided from the rubric, not copied from Claude's output.
+
+- url: "https://www.bbc.co.uk/sport/tennis/articles/cqrkgn17emr2o?at_medium=RSS&at_campaign=rss"
+  importance: 4   # YOU DECIDE: group-stage win that sends him to the semis. Is "reaching" a semi a 4?
+  note: Alcaraz beats Cobolli in the ATP Finals group stage
+
+- url: "https://www.bbc.co.uk/sport/tennis/articles/cqd01n33x0geo?at_medium=RSS&at_campaign=rss"
+  importance: 4
+  note: Prize money change, matches "big change to the tour" in the 4 line
+
+- url: "https://www.bbc.co.uk/sport/tennis/articles/cw5y1gg7nyv0o?at_medium=RSS&at_campaign=rss"
+  importance: 4
+  note: ATP Finals semi-final win, explicitly a 4
+
+- url: "https://www.bbc.co.uk/sport/tennis/articles/cvze7d03880ko?at_medium=RSS&at_campaign=rss"
+  importance: 3
+  note: Davis Cup captain stepping down, career news.
+
+- url: "https://www.bbc.co.uk/sport/tennis/articles/crp3e43gvgpwo?at_medium=RSS&at_campaign=rss"
+  importance: 5   
+  note: Alcaraz's return and ATP Finals title
+
+- url: "https://www.espn.com/tennis/story/_/id/50572011/zverev-earns-final-no-1-atp-ranking-loss-alcaraz"
+  importance: 5  
+  note: Zverev finishes the year at No. 1
+
+- url: "https://www.espn.com/tennis/story/_/id/50563835/carlos-alcaraz-wins-season-ending-atp-finals"
+  importance: 5
+  note: ATP Finals title, explicitly a 5
+
+- url: "https://tennisnow.com/jelena-dokic-is-engaged/"
+  importance: 1
+  note: Personal life
