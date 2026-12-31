@@ -5,8 +5,8 @@ Each step is added in its milestone. Uncomment as you go.
 
 from pathlib import Path
 
-import yaml, anthropic, pydantic
-from digest import db, summarize
+import yaml, anthropic, pydantic, voyageai, os
+from digest import db, summarize, dedup
 
 from digest.sources import youtube, rss
 
@@ -40,9 +40,15 @@ def run():
                 db.save_summary(conn, article_id, summary.model_dump())
                 print(f"summarized {summary.headline} , {summary.importance}")
 
-
-
     # 4. dedup       (milestone 6)
+        vo = voyageai.Client()
+        embedded = dedup.embed_new(conn, vo)
+        print(f"embedded {embedded} new articles")
+
+        max_distance = float(os.environ["DEDUP_MAX_DISTANCE"])
+        dups = dedup.mark_duplicates(conn, max_distance)
+        print(f"marked {dups} duplicates")
+
     # 5. rank        (milestone 7)
     # 6. compose + email (milestone 8)
 

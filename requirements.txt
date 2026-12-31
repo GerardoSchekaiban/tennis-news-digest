@@ -13,6 +13,9 @@ pgvector>=0.3
 anthropic
 pydantic>=2.7
 
+# Milestone 6: dedup with embeddings
+voyageai
+
 # Milestone 8: email
 resend
 

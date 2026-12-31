@@ -20,5 +20,9 @@ CREATE TABLE IF NOT EXISTS articles (
     content_md TEXT NOT NULL,
     kind TEXT NOT NULL DEFAULT 'article',
     summary JSONB,
-    extra JSONB
+    extra JSONB,
+    embedding VECTOR(1024),
+    duplicate_of INTEGER REFERENCES articles(id),
+    nearest_distance REAL,
+    deduped_at TIMESTAMPTZ
 );
